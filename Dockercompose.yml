@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  n8n:
+    image: my-n8n-with-tools:latest
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      # add your DB/redis/env here as needed
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:
